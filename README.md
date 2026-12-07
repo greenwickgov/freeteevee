@@ -8,7 +8,7 @@ Open `index.html` in a modern browser, or serve this folder with any static web 
 
 ## Add a catalogue source
 
-Use **Add a source** and provide either a public HTTPS JSON URL or paste JSON. URL feeds must return JSON and allow browser CORS access. Each record must include a title and an HTTPS `officialUrl` to the authorised publisher page. Posters and other metadata are optional. The app stores source details and catalogue entries in that browser's local storage.
+Use **Add a source** and provide either a public HTTPS JSON URL or paste JSON. URL feeds must return JSON and allow browser CORS access. Each record needs a title and one of `officialUrl`, `torrentUrl`, or `magnetUrl`. For torrents, `torrentUrl` is an HTTPS `.torrent` file and `magnetUrl` is a BitTorrent magnet URI with an `xt=urn:btih:` info hash. Direct `.torrent` URLs must use HTTPS; magnet links must include a valid BitTorrent info hash. Posters and other metadata are optional. The app stores source details and catalogue entries in that browser's local storage. You can also enter a single magnet or `.torrent` URL directly; the source name is used as its title.
 
 A sample feed is in `examples/catalog.json`. Supported records look like this:
 
@@ -26,7 +26,7 @@ A sample feed is in `examples/catalog.json`. Supported records look like this:
 }
 ```
 
-FreeTeeVee treats feeds as metadata catalogues. It does not resolve addons, parse `streams` results, or accept magnet, torrent, playlist, embedded-player, or direct media-file URLs. Add only sources you own or are authorised to use.
+FreeTeeVee supports user-provided magnet and `.torrent` links, but does not scrape add-ons or resolve third-party stream results (including Torrentio), host video, or play torrents inside the browser. Magnet links open in a compatible torrent app and `.torrent` URLs open as external links. Add only content you own or are authorised to share; a link does not grant distribution rights.
 
 ## Included sources
 
@@ -41,3 +41,4 @@ Provider catalogs, playback, licensing, regional access, and third-party ads are
 - Search, genre filters, movie/TV navigation, and a saved list stored in local browser storage.
 - Featured carousel and title details with direct official-source links.
 - User-added catalogue feeds stored locally in the browser.
+- Authorised BitTorrent magnet and `.torrent` links that open in the user’s torrent app.
